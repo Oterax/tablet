@@ -8,7 +8,9 @@
 justify-content:center;height:100vh;margin:0;text-align:center}a{color:#8cf;font-size:1.4em}</style>
 </head><body><div><p>Hledám asistenta v dílně…</p><p id="odkaz"></p></div>
 <script>
-function jdi(u){document.getElementById('odkaz').innerHTML='<a href="'+u+'">'+u+'</a>';window.location.replace(u);}
+var CEKEJ=0;
+function jdi(u){document.getElementById('odkaz').innerHTML='<a href="'+u+'">Otevřít asistenta hned</a>';
+ setTimeout(function(){window.location.replace(u);},CEKEJ*1000);}
 try{var x=new XMLHttpRequest();x.open('GET','adresa.json?t='+new Date().getTime(),true);
 x.onreadystatechange=function(){if(x.readyState==4){try{jdi(JSON.parse(x.responseText).url);}catch(e){jdi('http://192.168.0.30:8765/');}}};
 x.send();}catch(e){jdi('http://192.168.0.30:8765/');}
