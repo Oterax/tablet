@@ -2,12 +2,13 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="refresh" content="8;url=http://192.168.0.30:8765/">
 <title>Dílna</title>
 <style>body{font-family:sans-serif;background:#111;color:#ddd;display:flex;align-items:center;
 justify-content:center;height:100vh;margin:0;text-align:center}a{color:#8cf;font-size:1.4em}</style>
-</head><body><div><p style='font-size:1.4em'>Teď si tuhle stránku ulož do záložek nebo na plochu.</p><p>Za 15 vteřin tě pošlu k asistentovi.</p><p id="odkaz"></p></div>
+</head><body><div><p>Hledám asistenta v dílně…</p><p id="odkaz"></p></div>
 <script>
-var CEKEJ=15;
+var CEKEJ=0;
 function jdi(u){document.getElementById('odkaz').innerHTML='<a href="'+u+'">Otevřít asistenta hned</a>';
  setTimeout(function(){window.location.replace(u);},CEKEJ*1000);}
 try{var x=new XMLHttpRequest();x.open('GET','adresa.json?t='+new Date().getTime(),true);
