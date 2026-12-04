@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>Dílna</title>
+<style>body{font-family:sans-serif;background:#111;color:#ddd;display:flex;align-items:center;
+justify-content:center;height:100vh;margin:0;text-align:center}a{color:#8cf;font-size:1.4em}</style>
+</head><body><div><p>Hledám asistenta v dílně…</p><p id="odkaz"></p></div>
+<script>
+function jdi(u){document.getElementById('odkaz').innerHTML='<a href="'+u+'">'+u+'</a>';location.replace(u);}
+fetch('adresa.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>jdi(d.url))
+ .catch(()=>jdi('http://192.168.0.30:8765/'));
+</script></body></html>
